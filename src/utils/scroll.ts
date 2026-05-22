@@ -1,0 +1,120 @@
+import type { MouseEvent } from 'react';
+
+export function getHashId(hash?: string): string {
+  if (!hash) return '';
+  return hash.startsWith('#') ? hash.slice(1) : hash;
+}
+
+function getHashElement(hash?: string): HTMLElement | null {
+  const id = getHashId(hash);
+  if (!id) return null;
+  return document.getElementById(id);
+}
+
+function scroll(hash?: string): boolean {
+  const el = getHashElement(hash);
+  if (!el) return false;
+
+  el.scrollIntoView({ behavior: 'smooth' });
+  return true;
+}
+
+export function tryScroll(hash: string, attempts: number = 0): number | void {
+  const maxAttempts = 12;
+  const target = getHashElement(hash);
+
+  if (!hash || target) {
+    if (target && Math.abs(target.getBoundingClientRect().top) < 2) return;
+    scroll(hash);
+    return;
+  }
+
+  if (attempts >= maxAttempts) return;
+
+  return globalThis.requestAnimationFrame(() => tryScroll(hash, attempts + 1));
+}
+
+export function waitForScrollEnd(onDone: () => void): () => void {
+  let timeoutId: number | null = null;
+  let frameId: number | null = null;
+  let settled = false;
+
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    cleanup();
+    onDone();
+  };
+
+  const onScrollEnd = () => finish();
+
+  const cleanup = () => {
+    if (timeoutId !== null) globalThis.clearTimeout(timeoutId);
+    if (frameId !== null) globalThis.cancelAnimationFrame(frameId);
+    if ('onscrollend' in globalThis) {
+      globalThis.removeEventListener('scrollend', onScrollEnd);
+    }
+  };
+
+  timeoutId = globalThis.setTimeout(finish, 1200);
+
+  if ('onscrollend' in globalThis) {
+    globalThis.addEventListener('scrollend', onScrollEnd, { once: true });
+    return cleanup;
+  }
+
+  let lastY = globalThis.scrollY;
+  let stillFrames = 0;
+
+  const checkIfSettled = () => {
+    const currentY = globalThis.scrollY;
+
+    if (Math.abs(currentY - lastY) < 1) {
+      stillFrames += 1;
+    } else {
+      stillFrames = 0;
+      lastY = currentY;
+    }
+
+    if (stillFrames >= 6) {
+      finish();
+      return;
+    }
+
+    frameId = globalThis.requestAnimationFrame(checkIfSettled);
+  };
+
+  frameId = globalThis.requestAnimationFrame(checkIfSettled);
+  return cleanup;
+}
+
+function scrollAndWait(hash: string, onDone: () => void): (() => void) | null {
+  if (!scroll(hash)) return null;
+  return waitForScrollEnd(onDone);
+}
+
+export function handleAnchorClick({
+  event,
+  anchor,
+  pathname,
+  ref,
+  navigate,
+}: {
+  event: MouseEvent<HTMLAnchorElement> | KeyboardEvent<HTMLAnchorElement>;
+  anchor: string;
+  pathname: string;
+  ref: RefObject<null | (() => void)>;
+  navigate: UseNavigateResult<string>;
+}) {
+  event.preventDefault();
+
+  if (pathname === '/') {
+    ref.current?.();
+    ref.current = scrollAndWait(anchor, () => {
+      navigate({ to: '/', hash: anchor, replace: true, resetScroll: false });
+    });
+    return;
+  }
+
+  navigate({ to: '/', hash: anchor, resetScroll: false });
+}

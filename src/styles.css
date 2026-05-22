@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Urbanist';
+  src: url('@/assets/fonts/urbanist/Urbanist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('@/assets/fonts/bebas-neue/BebasNeue-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lavanderia';
+  src: url('@/assets/fonts/lavanderia/Lavanderia-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  @theme static {
+    /* Colors */
+    --color-primary: #feca46;
+    --color-primary-light: #fedc85;
+    --color-primary-dark: #c58e30;
+    --color-main: #000000;
+    --color-header: #141312;
+    --color-secondary: #141312;
+    --color-text: #ffffff;
+    --color-text-dark: #fff9eb;
+    --color-disabled: #c6c6c6;
+    --color-error: #ff383c;
+
+    /* Fonts */
+    --font-body: 'Urbanist', 'Inter', 'Segoe UI', sans-serif;
+    --font-title: 'Bebas Neue', sans-serif;
+    --font-handwriting: 'Lavanderia', 'Brush Script MT', cursive;
+
+    /* Text sizes */
+    --text-title: 2rem;
+    --text-title-l2: 1rem;
+    --text-base: 1rem;
+    --text-nav: 0.875rem;
+    --text-nav-sub: 0.75rem;
+    --text-tag: 0.625rem;
+    --text-input: 0.75rem;
+    --text-button: 0.75rem;
+    --text-footer: 0.875rem;
+
+    /* Spacing */
+    --spacing-header: 3.125rem;
+    --spacing-desktop: 75rem;
+  }
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-main);
+}
+
+body {
+  background: var(--color-main);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
