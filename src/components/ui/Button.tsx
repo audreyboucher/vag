@@ -5,30 +5,27 @@ import {
   type MouseEventHandler,
   type KeyboardEvent,
   type KeyboardEventHandler,
+  type ButtonHTMLAttributes,
+  type AnchorHTMLAttributes,
+  type DetailedHTMLProps,
 } from 'react';
 import { useLocation, useNavigate } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { getHashId, handleAnchorClick } from '@/utils/scroll.ts';
 
-type ButtonAsButtonProps = {
-  variant?: 'primary' | 'secondary';
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
-  type?: 'button' | 'submit' | 'reset';
-  href?: never;
-} & React.ButtonHTMLAttributes<HTMLButtonElement>;
+type ButtonVariant = 'primary' | 'secondary';
+type AnchorProps = DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>;
 
-type ButtonAsLinkProps = {
-  variant?: 'primary' | 'secondary';
-  href: string;
-  target?: string;
-  rel?: string;
-} & React.AnchorHTMLAttributes<HTMLAnchorElement>;
+type ButtonProps = {
+  variant?: ButtonVariant;
+} & (DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement> | AnchorProps);
 
-type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
+function isAnchorProps(props: ButtonProps): props is AnchorProps {
+  return 'href' in props && typeof props.href === 'string';
+}
 
 export function Button({
   variant,
-  children,
   className,
   ...rest
 }: Readonly<ButtonProps>) {
@@ -37,12 +34,12 @@ export function Button({
   const ref = useRef<null | (() => void)>(null);
   const props = {
     className: clsx(
-      'gap-1 border-1 rounded-sm px-4 py-2 font-bold text-button uppercase transition-colors duration-200',
+      'gap-1 border-1 rounded-sm px-4 py-2 font-bold text-button uppercase cursor-pointer transition-colors duration-200',
       variant === 'primary'
         ? 'bg-primary border-primary text-main hover:bg-primary-dark hover:border-primary-dark'
         : 'text-primary hover:text-primary-dark',
       {
-        'border-disabled bg-disabled text-text':
+        'border-disabled bg-disabled text-text cursor-not-allowed':
           'disabled' in rest && rest.disabled,
       },
       className,
@@ -55,14 +52,14 @@ export function Button({
   }, []);
 
   const handleAnchorNavigation = (
-    event: MouseEvent | KeyboardEvent,
+    event: MouseEvent<HTMLAnchorElement> | KeyboardEvent<HTMLAnchorElement>,
   ) => {
     if (
       event.type === 'keydown' &&
       !['Enter', ' '].includes((event as KeyboardEvent).key)
-    ) {
-      return;
-    }
+    ) return;
+
+    if (isAnchorProps(props)) {
       handleAnchorClick({
         event,
         pathname,
@@ -70,18 +67,17 @@ export function Button({
         ref,
         navigate,
       });
+    }
   };
 
-  return 'href' in props && typeof props.href === 'string' ? (
+  return isAnchorProps(props) ? (
     <a
       {...props}
       href={props.href}
       onClick={handleAnchorNavigation as MouseEventHandler}
       onKeyDown={handleAnchorNavigation as KeyboardEventHandler}
-    >
-      {children}
-    </a>
+    />
   ) : (
-    <button {...props}>{children}</button>
+    <button {...props} />
   );
 }
