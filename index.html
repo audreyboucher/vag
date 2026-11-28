@@ -4,10 +4,99 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vag</title>
+    <title>Le Vélo à Gaufres</title>
+
+    <link 
+      rel="preload" 
+      href="/fonts/BebasNeueRounded-Regular.woff2" 
+      as="font" 
+      type="font/woff2" 
+      crossorigin 
+    />
+
+    <style>
+      @font-face {
+        font-family: 'Bebas Neue Rounded';
+        src: url('/fonts/BebasNeueRounded-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --color-main: #000000;
+        --color-text-fill: #feca46;
+        --color-text-stroke: #ffffff;
+      }
+
+      .loader-container {
+        contain: strict;
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-main);
+      }
+
+      .loader-svg {
+        font-family: 'Bebas Neue Rounded', sans-serif;
+        font-size: 8rem;
+        width: 100%;
+        max-width: 48rem;
+        overflow: visible;
+      }
+
+      .loader-text {
+        letter-spacing: .1em;
+      }
+
+      @keyframes run {
+        0% { transform: translateX(0px); }
+        50% { transform: translateX(700px); }
+        100% { transform: translateX(0px); }
+      }
+
+      .animate-mask-circle {
+        will-change: transform;
+        transform: translateZ(0);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .animate-mask-circle {
+          animation: run 4s ease-in-out infinite;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="loader-container">
+        <svg class="loader-svg" viewBox="0 0 850 200">
+          <defs>
+            <text 
+              id="Text" 
+              x="50%" 
+              y="50%" 
+              dominant-baseline="central" 
+              text-anchor="middle"
+              class="loader-text"
+            >
+              Chargement
+            </text>
+            <circle id="Circle" cx="60" cy="100" r="120" />
+          </defs>
+
+          <mask id="Mask">
+            <use href="#Circle" fill="#ffffff" class="animate-mask-circle" />
+          </mask>
+
+          <use href="#Text" fill="var(--color-text-fill)" mask="url(#Mask)" />
+          <use href="#Text" stroke="var(--color-text-stroke)" stroke-width=".75" stroke-linejoin="round" fill="none" />
+        </svg>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
