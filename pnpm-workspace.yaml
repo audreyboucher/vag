@@ -1,0 +1,8 @@
+allowBuilds:
+  '@parcel/watcher': false
+  node: false
+permissions:
+  '@tanstack/router-plugin':
+    skills: false
+  esbuild:
+    build: false
