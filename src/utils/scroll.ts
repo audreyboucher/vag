@@ -1,8 +1,20 @@
-import type { MouseEvent } from 'react';
+import type { MouseEvent, KeyboardEvent, RefObject } from 'react';
+import type { UseNavigateResult } from '@tanstack/react-router';
+import { ANCHORS } from '@/components/Header';
 
 export function getHashId(hash?: string): string {
   if (!hash) return '';
   return hash.startsWith('#') ? hash.slice(1) : hash;
+}
+
+let spyHash = '';
+
+export function markSpyHash(hash: string) {
+  spyHash = hash;
+}
+
+export function isSpyHash(hash?: string): boolean {
+  return !!hash && getHashId(hash) === spyHash;
 }
 
 function getHashElement(hash?: string): HTMLElement | null {
@@ -116,5 +128,21 @@ export function handleAnchorClick({
     return;
   }
 
+  spyHash = '';
   navigate({ to: '/', hash: anchor, resetScroll: false });
+}
+
+export function getSectionInView() {
+  for (const anchor of ANCHORS) {
+    const el = document.getElementById(anchor);
+
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= 80 && rect.bottom > 80) {
+        return anchor;
+      }
+    }
+  }
+
+  return null;
 }

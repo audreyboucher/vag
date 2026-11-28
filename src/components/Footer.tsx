@@ -5,7 +5,11 @@ interface Provider {
   href: string;
 }
 
-const PROVIDERS: Provider[] = [
+interface WebsiteProvider extends Omit<Provider, 'role'> {
+  copyrightYear: number;
+}
+
+const PROVIDERS: (Provider | WebsiteProvider)[] = [
   {
     name: 'pictures',
     author: 'Pauline Théon',
@@ -15,7 +19,7 @@ const PROVIDERS: Provider[] = [
   {
     name: 'website',
     author: 'Audrey Boucher',
-    role: '© Copyright 2026',
+    copyrightYear: 2026,
     href: 'https://audreyboucher.dev/',
   },
 ];
@@ -27,13 +31,14 @@ function Separator({ show }: { show: boolean }) {
 export function Footer() {
   return (
     <footer className="p-5">
-      <p className="text-right text-footer">
-        {PROVIDERS.map(({ name, author, role, href }, index) => (
+      <p className="text-right text-footer max-w-desktop mx-auto px-5">
+        {PROVIDERS.map(({ name, author, href, ...rest }, index) => (
           <span key={`credits-${name}`}>
             <Separator show={!!index} />
-            {role}
-            {name === 'website' ? ' ' : ' : '}
-            <a href={href} target="_blank" rel="noopener noreferrer">
+            {'copyrightYear' in rest
+              ? `© Copyright ${rest.copyrightYear} `
+              : `${rest.role} : `}
+            <a href={href} target="_blank" rel="noopener noreferrer" className="underline">
               {author}
             </a>
           </span>

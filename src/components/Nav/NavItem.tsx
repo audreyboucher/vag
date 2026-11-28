@@ -7,7 +7,7 @@ import {
   type KeyboardEventHandler,
 } from 'react';
 import { useLocation, useNavigate } from '@tanstack/react-router';
-import { ExpandMoreRounded } from '@mui/icons-material';
+import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
 import { clsx } from 'clsx';
 import { handleAnchorClick } from '@/utils/scroll';
 import { Tag } from '@/components/ui/Tag';
@@ -46,18 +46,15 @@ export function NavItem({ item }: Readonly<NavItemProps>) {
     ref.current?.();
   }, []);
 
-  const handleAnchorNavigation = (
-    event: MouseEvent | KeyboardEvent,
-  ) => {
+  const handleAnchorNavigation = (event: MouseEvent | KeyboardEvent) => {
     if (
       event.type === 'keydown' &&
       !['Enter', ' '].includes((event as KeyboardEvent).key)
-    ) {
-      return;
-    }
+    ) return;
+
     if ('anchor' in item) {
       handleAnchorClick({
-        event,
+        event: event as MouseEvent<HTMLAnchorElement> | KeyboardEvent<HTMLAnchorElement>,
         pathname,
         anchor: item.anchor,
         ref,
@@ -93,7 +90,7 @@ export function NavItem({ item }: Readonly<NavItemProps>) {
         <span
           className={clsx(
             'flex items-center gap-2 cursor-not-allowed',
-            isNested ? 'text-nav-sub' : 'text-nav uppercase',
+            isNested ? 'text-nav-sub p-1' : 'text-nav uppercase',
           )}
         >
           <span className="text-disabled opacity-80">{name}</span>

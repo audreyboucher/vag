@@ -4,7 +4,13 @@ import logo from '@/assets/images/logo.svg';
 
 const NAV_ITEMS: Item[] = [
   { name: 'Accueil', anchor: 'home' },
-  { name: 'Qui sommes-nous', anchor: 'about' },
+  {
+    name: 'À propos',
+    subMenu: [
+      { name: 'Qui sommes-nous ?', anchor: 'about' },
+      { name: 'Le vélo à gaufres pour qui ?', anchor: 'capacity' },
+    ],
+  },
   {
     name: 'Carte',
     subMenu: [
@@ -15,7 +21,7 @@ const NAV_ITEMS: Item[] = [
   {
     name: 'Nous trouver',
     subMenu: [
-      { name: 'Événements à venir', anchor: 'events' },
+      { name: 'Événements à venir', available: false },
       { name: 'Contact', anchor: 'contact' },
       { name: 'Réseaux sociaux', anchor: 'socials' },
     ],
@@ -23,11 +29,22 @@ const NAV_ITEMS: Item[] = [
   { name: 'Actualités', available: false },
 ];
 
+export const ANCHORS = NAV_ITEMS.flatMap((item) => {
+  if ('anchor' in item) return [item.anchor];
+
+  if ('subMenu' in item)
+    return item.subMenu
+      .filter((sub) => 'anchor' in sub)
+      .map((sub) => sub.anchor);
+
+  return [];
+});
+
 export function Header() {
   const scrollToTop = () => scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <header className="fixed top-0 left-0 right-0 flex justify-center h-header px-5 bg-header shadow-main drop-shadow-2xl">
+    <header className="fixed top-0 left-0 right-0 flex justify-center h-header px-5 bg-header shadow-main drop-shadow-2xl z-10">
       <div className="flex items-start justify-between h-full w-full max-w-desktop px-5">
         <button
           onClick={scrollToTop}

@@ -1,4 +1,10 @@
+import { useEffect, useRef } from 'react';
+import {
+  useNavigate,
+  useLocation,
+} from '@tanstack/react-router';
 import { clsx } from 'clsx';
+import { getSectionInView, markSpyHash } from '@/utils/scroll';
 import { NavItem, type Item } from '@/components/Nav/NavItem';
 
 interface NavProps {
@@ -7,6 +13,26 @@ interface NavProps {
 }
 
 export function Nav({ items, isNested = false }: Readonly<NavProps>) {
+  const navigate = useNavigate();
+  const { hash } = useLocation();
+  const lastAnchor = useRef(hash?.replace('#', '') ?? '');
+
+  useEffect(() => {
+    const onScroll = () => {
+      const anchor = getSectionInView();
+
+      if (anchor && anchor !== lastAnchor.current) {
+        lastAnchor.current = anchor;
+        markSpyHash(anchor);
+        navigate({ hash: anchor, replace: true, resetScroll: false });
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [navigate]);
+
   return (
     <nav
       className={clsx(

@@ -1,6 +1,6 @@
 import { createRootRoute, Outlet, useLocation } from '@tanstack/react-router';
 import { useEffect } from 'react';
-import { tryScroll } from '@/utils/scroll';
+import { isSpyHash, tryScroll } from '@/utils/scroll';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
@@ -12,7 +12,7 @@ function Layout() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (pathname !== '/' || !hash) return;
+    if (pathname !== '/' || !hash || isSpyHash(hash)) return;
     let frameId = tryScroll(hash) ?? 0;
 
     return () => {
