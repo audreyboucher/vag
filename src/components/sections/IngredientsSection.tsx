@@ -83,6 +83,7 @@ export function IngredientsSection() {
             viewBox="0 0 600 120" 
             className="w-full h-auto overflow-visible"
           >
+            <title>Ingrédients</title>
             <text
               x="50%"
               y={168}
@@ -102,8 +103,8 @@ export function IngredientsSection() {
         <div className="relative flex justify-center w-full">
           <ParallaxWaffle ref={containerRef} />
 
-          {INGREDIENTS_LISTS.map((listProps, index) => (
-            <IngredientsList key={index} {...listProps} />
+          {INGREDIENTS_LISTS.map((listProps) => (
+            <IngredientsList key={listProps.title} {...listProps} />
           ))}
 
           <div className="absolute left-1/2 bottom-10 flex items-center gap-5">
@@ -113,7 +114,7 @@ export function IngredientsSection() {
 
           <p className="absolute -left-7.5 -bottom-5 flex items-start gap-2.5">
             <span className="text-4xl">*</span>
-            Produits bio d'entretien et d'hygiène
+            <span>Produits bio d'entretien et d'hygiène</span>
           </p>
         </div>
       </div>

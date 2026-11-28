@@ -16,7 +16,7 @@ export function MenuItem({
   isFirst = false,
   isLast = false,
   className,
-}: MenuItemProps) {
+}: Readonly<MenuItemProps>) {
   return (
     <div
       className={clsx(
@@ -42,7 +42,7 @@ export function MenuItem({
       <div className="absolute inset-0 w-62.5 h-62.5 m-auto p-2 flex-col justify-center items-center rounded-full bg-text/80 text-main text-center scale-75 hidden opacity-0 group-hover:flex group-hover:opacity-100 transition-opacity duration-500">
         <h3>{name}</h3>
         {description && (
-          <p dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }}></p>
+          <p dangerouslySetInnerHTML={{ __html: description.replaceAll('\n', '<br />') }}></p>
         )}
       </div>
     </div>

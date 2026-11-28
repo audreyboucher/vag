@@ -70,7 +70,7 @@ export function Carousel({
       });
     } else {
       const prevStop = [...paginationStartIndexes].reverse().find((stop) => stop < currentIndex);
-      setCurrentIndex(prevStop !== undefined ? prevStop : 0);
+      setCurrentIndex(prevStop ?? 0);
     }
   }
 
@@ -129,20 +129,18 @@ export function Carousel({
     >
       <ul
         ref={trackRef}
-        className={clsx('flex cursor-grab active:cursor-grabbing', {
+        className={clsx('flex cursor-grab active:cursor-grabbing touch-pan-y', {
           'transition-transform duration-500 ease-in-out': isTransitioning && !isDragging,
         })}
         style={{
           transform: `translateX(calc(${baseTranslatePercent}% + ${dragOffset}px))`,
         }}
         onTransitionEnd={handleTransitionEnd}
-        onTouchStart={(e) => handleStart(e.touches[0].clientX)}
-        onTouchMove={(e) => handleMove(e.touches[0].clientX)}
-        onTouchEnd={handleEnd}
-        onMouseDown={(e) => handleStart(e.clientX)}
-        onMouseMove={(e) => handleMove(e.clientX)}
-        onMouseUp={handleEnd}
-        onMouseLeave={handleEnd}
+        onPointerDown={(e) => handleStart(e.clientX)}
+        onPointerMove={(e) => handleMove(e.clientX)}
+        onPointerUp={handleEnd}
+        onPointerCancel={handleEnd}
+        onPointerLeave={handleEnd}
       >
         {extendedPictures.map((src, index) => (
           <CarouselItem

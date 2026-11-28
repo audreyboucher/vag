@@ -21,6 +21,7 @@ export function Loader() {
       `}</style>
 
       <svg className="font-title text-9xl w-full max-w-3xl overflow-visible" viewBox="0 0 850 200">
+        <title>Chargement</title>
         <defs>
           <text 
             id="Text" 

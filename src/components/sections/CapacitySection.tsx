@@ -18,12 +18,10 @@ export function CapacitySection() {
 
         <article className="flex justify-between">
           <CapacityItem title="Nombre de personnes">
-            <>
-              <div>
-                <img src={people} alt="" />
-                <p><span>35</span> à <span>250</span><br /> personnes</p>
-              </div>
-            </>
+            <div>
+              <img src={people} alt="" />
+              <p><span>35</span> à <span>250</span><br /> personnes</p>
+            </div>
           </CapacityItem>
 
           <CapacityItem title="Capacité de service">

@@ -4,7 +4,7 @@ interface PointerProps {
   className?: string;
 }
 
-export function Pointer({ className }: PointerProps) {
+export function Pointer({ className }: Readonly<PointerProps>) {
   return (
     <div
       className={

@@ -24,7 +24,7 @@ export function Nav({ items, isNested = false }: Readonly<NavProps>) {
       if (anchor && anchor !== lastAnchor.current) {
         lastAnchor.current = anchor;
         markSpyHash(anchor);
-        navigate({ hash: anchor, replace: true, resetScroll: false });
+        void navigate({ hash: anchor, replace: true, resetScroll: false });
       }
     };
 

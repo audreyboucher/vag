@@ -123,13 +123,13 @@ export function handleAnchorClick({
   if (pathname === '/') {
     ref.current?.();
     ref.current = scrollAndWait(anchor, () => {
-      navigate({ to: '/', hash: anchor, replace: true, resetScroll: false });
+      void navigate({ to: '/', hash: anchor, replace: true, resetScroll: false });
     });
     return;
   }
 
   spyHash = '';
-  navigate({ to: '/', hash: anchor, resetScroll: false });
+  void navigate({ to: '/', hash: anchor, resetScroll: false });
 }
 
 export function getSectionInView() {
