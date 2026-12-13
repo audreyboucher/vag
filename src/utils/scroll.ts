@@ -1,5 +1,5 @@
-import type { MouseEvent, KeyboardEvent, RefObject } from 'react';
-import type { UseNavigateResult } from '@tanstack/react-router';
+import { useEffect, useRef, type MouseEvent, type RefObject } from 'react';
+import { useLocation, useNavigate, type UseNavigateResult } from '@tanstack/react-router';
 import { ANCHORS } from '@/components/Header';
 
 export function getHashId(hash?: string): string {
@@ -105,14 +105,26 @@ function scrollAndWait(hash: string, onDone: () => void): (() => void) | null {
   return waitForScrollEnd(onDone);
 }
 
-export function handleAnchorClick({
+export function useAnchorClick() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const ref = useRef<null | (() => void)>(null);
+
+  useEffect(() => () => ref.current?.(), []);
+
+  return (event: MouseEvent<HTMLAnchorElement>, anchor: string) => {
+    handleAnchorClick({ event, anchor, pathname, ref, navigate });
+  };
+}
+
+function handleAnchorClick({
   event,
   anchor,
   pathname,
   ref,
   navigate,
 }: {
-  event: MouseEvent<HTMLAnchorElement> | KeyboardEvent<HTMLAnchorElement>;
+  event: MouseEvent<HTMLAnchorElement>;
   anchor: string;
   pathname: string;
   ref: RefObject<null | (() => void)>;

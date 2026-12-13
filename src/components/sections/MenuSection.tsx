@@ -35,7 +35,7 @@ const WAFFLES: Waffle[] = [
 export function MenuSection() {
   return (
     <Section anchor="waffles" variant={Variant.COVER} title="Menu" className="[&>div]:max-w-full px-0!">
-      <div className="flex items-stretch flex-1 overflow-hidden">
+      <div className="flex items-stretch flex-1 overflow-x-auto snap-x snap-mandatory lg:overflow-hidden lg:snap-none scrollbar-none [&::-webkit-scrollbar]:hidden">
         {WAFFLES.map((waffle, index) => (
           <MenuItem
             key={waffle.name}

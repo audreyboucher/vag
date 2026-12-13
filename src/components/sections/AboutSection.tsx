@@ -41,7 +41,7 @@ export function AboutSection() {
   return (
     <Section anchor="about" variant={Variant.HIGHLIGHT} containerClassName="flex items-center">
       <div className="flex flex-col items-center gap-25 w-full">
-        <div className="flex justify-center items-stretch w-full gap-8">
+        <div className="flex justify-center not-lg:flex-col-reverse items-stretch w-full gap-8">
           <figure className="w-full max-w-150 min-h-full">
             <img src={COVER} alt="Le vélo à gaufres" className="min-h-full object-cover" />
           </figure>
@@ -63,9 +63,9 @@ export function AboutSection() {
           </div>
         </div>
 
-        <div className="flex items-center gap-7.5">
+        <div className="flex not-lg:flex-col items-center gap-7.5">
           <h3>Psst..! 🤗</h3>
-          <p>Retrouvez aussi le Vélo à Gaufres dans ces guides du bien-manger et du bien-boire :</p>
+          <p className="not-lg:text-center">Retrouvez aussi le Vélo à Gaufres dans ces guides du bien-manger et du bien-boire :</p>
 
           <div className="flex justify-center items-center gap-5">
             {MEDIAS.map(({ name, image, url }) => (

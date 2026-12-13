@@ -77,8 +77,8 @@ export function ContactSection() {
         </div>
 
         <div className="flex justify-between items-center w-full">
-          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-stretch gap-3.75 max-w-133.75">
-            <div className="flex gap-3.75 w-full *:flex-1 *:min-w-0">
+          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-stretch gap-3.75 w-full lg:max-w-133.75">
+            <div className="flex not-lg:flex-col gap-3.75 w-full *:flex-1 *:min-w-0">
               <Input
                 label="Nom"
                 {...register('name', {
@@ -145,7 +145,7 @@ export function ContactSection() {
             )}
           </form>
 
-          <div className="flex items-center gap-header [&>img]:h-25 [&>span]:text-5xl [&>span]:font-title">
+          <div className="flex items-center gap-header [&>img]:h-25 [&>span]:text-5xl [&>span]:font-title not-lg:hidden">
             <img src={foodbike} alt="Foodbike" />
             <span>+</span>
             <img src={hearthands} alt="Amour" />

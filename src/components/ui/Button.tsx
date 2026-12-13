@@ -1,17 +1,11 @@
 import {
-  useEffect,
-  useRef,
   type MouseEvent,
-  type MouseEventHandler,
-  type KeyboardEvent,
-  type KeyboardEventHandler,
   type ButtonHTMLAttributes,
   type AnchorHTMLAttributes,
   type DetailedHTMLProps,
 } from 'react';
-import { useLocation, useNavigate } from '@tanstack/react-router';
 import { clsx } from 'clsx';
-import { getHashId, handleAnchorClick } from '@/utils/scroll.ts';
+import { getHashId, useAnchorClick } from '@/utils/scroll.ts';
 
 type ButtonVariant = 'primary' | 'secondary';
 type AnchorProps = DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>;
@@ -29,12 +23,10 @@ export function Button({
   className,
   ...rest
 }: Readonly<ButtonProps>) {
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const ref = useRef<null | (() => void)>(null);
+  const onAnchorClick = useAnchorClick();
   const props = {
     className: clsx(
-      'gap-1 border-1 rounded-sm px-4 py-2 font-bold text-button uppercase cursor-pointer transition-colors duration-200',
+      'gap-1 border-1 rounded-sm px-4 py-2 font-bold text-button uppercase whitespace-nowrap text-center cursor-pointer transition-colors duration-200',
       variant === 'primary'
         ? 'bg-primary border-primary text-main hover:bg-primary-dark hover:border-primary-dark'
         : 'text-primary hover:text-primary-dark',
@@ -47,26 +39,9 @@ export function Button({
     ...rest,
   };
 
-  useEffect(() => {
-    ref.current?.();
-  }, []);
-
-  const handleAnchorNavigation = (
-    event: MouseEvent<HTMLAnchorElement> | KeyboardEvent<HTMLAnchorElement>,
-  ) => {
-    if (
-      event.type === 'keydown' &&
-      !['Enter', ' '].includes((event as KeyboardEvent).key)
-    ) return;
-
+  const handleAnchorNavigation = (event: MouseEvent<HTMLAnchorElement>) => {
     if (isAnchorProps(props)) {
-      handleAnchorClick({
-        event,
-        pathname,
-        anchor: getHashId(props.href),
-        ref,
-        navigate,
-      });
+      onAnchorClick(event, getHashId(props.href));
     }
   };
 
@@ -74,8 +49,7 @@ export function Button({
     <a
       {...props}
       href={props.href}
-      onClick={handleAnchorNavigation as MouseEventHandler}
-      onKeyDown={handleAnchorNavigation as KeyboardEventHandler}
+      onClick={handleAnchorNavigation}
     />
   ) : (
     <button {...props} />

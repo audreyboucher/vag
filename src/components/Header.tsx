@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react';
+import MenuIcon from '@mui/icons-material/Menu';
 import { Nav } from '@/components/Nav/Nav';
+import { Dialog } from '@/components/ui/Dialog';
 import type { Item } from '@/components/Nav/NavItem';
 import logo from '@/assets/images/logo.svg';
 
@@ -42,21 +45,51 @@ export const ANCHORS = NAV_ITEMS.flatMap((item) => {
 
 export function Header() {
   const scrollToTop = () => scrollTo({ top: 0, behavior: 'smooth' });
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const query = globalThis.matchMedia('(min-width: 64rem)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsMenuOpen(false);
+    };
+
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 flex justify-center h-header px-5 bg-header shadow-main drop-shadow-2xl z-10">
-      <div className="flex items-start justify-between h-full w-full max-w-desktop px-5">
+      <div className="flex items-center justify-between h-full w-full max-w-desktop lg:px-5">
         <button
           onClick={scrollToTop}
-          onKeyDown={({ key }) => {
-            if (['Enter', ' '].includes(key)) scrollToTop();
-          }}
           aria-label="Remonter en haut de la page"
-          className="flex justify-center items-center cursor-pointer border-4 border-header rounded-full bg-header shadow-main drop-shadow-2xl"
+          className="flex justify-center self-start items-center cursor-pointer border-4 border-header rounded-full bg-header shadow-main drop-shadow-2xl max-w-16.25 lg:max-w-none"
         >
           <img src={logo} alt="Logo Le Vélo à Gaufres" />
         </button>
+
+        <button
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Menu"
+          aria-expanded={isMenuOpen}
+          className="cursor-pointer lg:hidden"
+        >
+          <MenuIcon />
+        </button>
+
         <Nav items={NAV_ITEMS} />
+
+        <Dialog
+          open={isMenuOpen}
+          onClose={() => setIsMenuOpen(false)}
+          label="Menu de navigation"
+        >
+          <Nav
+            items={NAV_ITEMS}
+            isDrawer
+            onNavigate={() => setIsMenuOpen(false)}
+          />
+        </Dialog>
       </div>
     </header>
   );

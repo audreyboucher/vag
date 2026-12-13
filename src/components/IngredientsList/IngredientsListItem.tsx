@@ -12,7 +12,7 @@ export function IngredientsListItem({ name, provider, orientation }: Readonly<In
   const renderListItem = (isOpen = false) => (
     <li
       className={clsx(
-        'transition-colors hover:text-primary',
+        'transition-colors hover:text-primary text-base',
         'before:content-["•"] before:mr-2.5 before:text-currentColor',
         {
           'cursor-help': provider,

@@ -29,7 +29,7 @@ export function Section({
     <section
       id={anchor}
       className={clsx(
-        'flex flex-col items-center min-h-screen px-10 first:pt-header',
+        'flex flex-col items-center lg:min-h-screen px-6.25 lg:px-10 scroll-mt-header first:mt-header',
         {
           'bg-main': variant === Variant.DARK,
           'bg-secondary': variant === Variant.LIGHT,
@@ -42,7 +42,7 @@ export function Section({
       <div
         className={clsx(
           'flex flex-col justify-center flex-1 max-w-desktop w-full',
-          { 'py-25': variant !== Variant.COVER },
+          { 'py-17.5 lg:py-25': variant !== Variant.COVER },
           containerClassName,
         )}
       >

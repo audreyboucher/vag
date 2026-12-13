@@ -75,13 +75,17 @@ export function IngredientsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <Section anchor="ingredients" variant={Variant.LIGHT} containerClassName="flex items-center">
-      <div className="flex flex-col items-center w-full gap-25 my-37.5">
-        <h2 className="before:hidden">
+    <Section
+      anchor="ingredients"
+      variant={Variant.LIGHT}
+      containerClassName="flex items-center not-lg:py-10"
+    >
+      <div className="flex flex-col items-center w-full gap-25 lg:my-37.5">
+        <h2 className="before:hidden w-full max-w-[calc(100vw-4rem)] lg:max-w-none">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 600 120" 
-            className="w-full h-auto overflow-visible"
+            viewBox="0 0 920 120"
+            className="w-full h-auto overflow-visible lg:mx-auto lg:w-115"
           >
             <title>Ingrédients</title>
             <text
@@ -91,8 +95,8 @@ export function IngredientsSection() {
               letterSpacing="0.15em"
               fontSize={168}
               fill="var(--color-secondary)"
-              stroke="currentColor"
-              strokeWidth={1}
+              stroke="var(--color-text)"
+              strokeWidth={2.5}
               fontFamily="var(--font-title)"
             >
               Ingrédients
@@ -100,22 +104,31 @@ export function IngredientsSection() {
           </svg>
         </h2>
 
-        <div className="relative flex justify-center w-full">
-          <ParallaxWaffle ref={containerRef} />
-
-          {INGREDIENTS_LISTS.map((listProps) => (
-            <IngredientsList key={listProps.title} {...listProps} />
-          ))}
-
-          <div className="absolute left-1/2 bottom-10 flex items-center gap-5">
-            <Pointer />
-            <p>Ingrédients, papiers et bâtonnets compostés</p>
+        <div className="relative flex not-lg:flex-col justify-center w-full">
+          <div className="lg:contents not-lg:absolute not-lg:inset-y-0 not-lg:left-0 not-lg:w-[120vw] not-lg:pointer-events-none">
+            <div className="lg:contents not-lg:sticky not-lg:top-[calc(50dvh-100vw)]">
+              <ParallaxWaffle ref={containerRef} className="not-lg:w-full not-lg:*:w-full not-lg:translate-x-[-63%] not-lg:-scale-x-100" />
+            </div>
           </div>
 
-          <p className="absolute -left-7.5 -bottom-5 flex items-start gap-2.5">
-            <span className="text-4xl">*</span>
-            <span>Produits bio d'entretien et d'hygiène</span>
-          </p>
+          <div className="pl-[20vw] not-lg:flex flex-col gap-7.5">
+            {INGREDIENTS_LISTS.map((listProps) => (
+              <IngredientsList key={listProps.title} {...listProps} />
+            ))}
+
+            <div className="flex flex-col gap-1.25 text-base not-lg:ml-[-20vw]">
+              <div className="lg:absolute left-1/2 bottom-10 flex items-start lg:items-center gap-2.5 lg:gap-5 lg:w-max">
+                <Pointer className="not-lg:hidden" />
+                <span className="text-4xl leading-6 translate-y-1.5 lg:hidden">*</span>
+                <p>Ingrédients, papiers et bâtonnets compostés</p>
+              </div>
+
+              <p className="lg:absolute -left-7.5 -bottom-5 flex items-start gap-2.5 lg:w-max">
+                <span className="text-4xl leading-6 translate-y-1.5">*</span>
+                <span>Produits bio d'entretien et d'hygiène</span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </Section>

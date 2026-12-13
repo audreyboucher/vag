@@ -1,8 +1,13 @@
 import { useMemo, useEffect, useState, forwardRef, useRef, useImperativeHandle } from 'react';
+import clsx from 'clsx';
 import WAFFLE from '@/assets/images/illustration/ingredients/waffle.png';
 import SHADOW from '@/assets/images/illustration/ingredients/shadow.png';
 
-export const ParallaxWaffle = forwardRef(function ParallaxWaffle(_, ref) {
+interface ParallaxWaffleProps {
+  className?: string;
+}
+
+export const ParallaxWaffle = forwardRef(function ParallaxWaffle({ className }: Readonly<ParallaxWaffleProps>, ref) {
   const [randomValue, setRandomValue] = useState<number>(0);
   const internalParentRef = useRef<HTMLElement | null>(null);
 
@@ -37,7 +42,7 @@ export const ParallaxWaffle = forwardRef(function ParallaxWaffle(_, ref) {
   }, [parentNode]);
 
   return (
-    <figure ref={internalParentRef} className="relative overflow-hidden">
+    <figure ref={internalParentRef} className={clsx("relative overflow-hidden", className)}>
       <img
         src={SHADOW}
         alt=""

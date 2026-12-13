@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import clsx from 'clsx';
 
 export interface MenuItemProps {
@@ -20,16 +21,20 @@ export function MenuItem({
   return (
     <div
       className={clsx(
-        '-mx-4 relative h-screen group transition-all duration-500 hover:z-2',
-        isFirst || isLast ? 'flex-1 hover:flex-[1.3]' : 'flex-[1.3] hover:flex-[1.6]',
+        'relative h-[calc(100svh-var(--spacing-header))] lg:h-screen basis-[88%] lg:basis-0 shrink-0 snap-start lg:snap-align-none group transition-all duration-500 lg:-mx-4 lg:hover:z-2',
+        '[clip-path:var(--clip-sm)] lg:[clip-path:var(--clip)]',
+        isFirst || isLast ? 'lg:flex-1 lg:hover:flex-[1.3]' : 'lg:flex-[1.3] lg:hover:flex-[1.6]',
         {
-          'ml-0': isFirst,
-          'mr-0': isLast,
-          'ml-[-10%]': !isFirst,
+          'lg:ml-0': isFirst,
+          'lg:mr-0': isLast,
+          'ml-[-8%] lg:ml-[-10%]': !isFirst,
         },
         className,
       )}
-      style={{ clipPath: `polygon(${isFirst ? 0 : 25}% 0%, 100% 0%, ${isLast ? 100 : 75}% 100%, 0% 100%)` }}
+      style={{
+        '--clip': `polygon(${isFirst ? 0 : 25}% 0%, 100% 0%, ${isLast ? 100 : 75}% 100%, 0% 100%)`,
+        '--clip-sm': `polygon(${isFirst ? 0 : 10}% 0%, 100% 0%, ${isLast ? 100 : 90}% 100%, 0% 100%)`,
+      } as CSSProperties}
     >
       <figure className="absolute inset-0">
         <img
@@ -38,6 +43,13 @@ export function MenuItem({
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </figure>
+
+      <div className="lg:hidden absolute inset-x-0 bottom-0 p-6 pb-12 bg-linear-to-t from-main/80 to-transparent text-text text-center">
+        <h3>{name}</h3>
+        {description && (
+          <p dangerouslySetInnerHTML={{ __html: description.replaceAll('\n', '<br />') }}></p>
+        )}
+      </div>
 
       <div className="absolute inset-0 w-62.5 h-62.5 m-auto p-2 flex-col justify-center items-center rounded-full bg-text/80 text-main text-center scale-75 hidden opacity-0 group-hover:flex group-hover:opacity-100 transition-opacity duration-500">
         <h3>{name}</h3>

@@ -16,7 +16,7 @@ export function CapacitySection() {
       <div className="flex flex-col gap-25">
         <h2 className="text-primary">Le vélo à gaufres pour qui ?</h2>
 
-        <article className="flex justify-between">
+        <article className="flex not-lg:flex-col justify-between not-lg:gap-17.5">
           <CapacityItem title="Nombre de personnes">
             <div>
               <img src={people} alt="" />

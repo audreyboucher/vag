@@ -5,6 +5,29 @@ import { CarouselDots } from './CarouselDots';
 import { CarouselNavArrows } from './CarouselNavArrows';
 import { CarouselItem } from './CarouselItem';
 
+function isAtLeast(breakpoint: 'md' | 'lg'): boolean {
+  const width = getComputedStyle(document.documentElement).getPropertyValue(`--breakpoint-${breakpoint}`);
+  return globalThis.matchMedia(`(min-width: ${width.trim()})`).matches;
+}
+
+function getViewportMax(): number {
+  if (!isAtLeast('md')) return 1;
+  if (!isAtLeast('lg')) return 2;
+  return Infinity;
+}
+
+function useViewportMaxVisible(): number {
+  const [max, setMax] = useState<number>(getViewportMax);
+
+  useEffect(() => {
+    const update = () => setMax(getViewportMax());
+    globalThis.addEventListener('resize', update);
+    return () => globalThis.removeEventListener('resize', update);
+  }, []);
+
+  return max;
+}
+
 interface CarouselProps {
   pictures: string[];
   visibleAmount?: number;
@@ -33,7 +56,8 @@ export function Carousel({
   const trackRef = useRef<HTMLUListElement>(null);
   const { ref, inView } = useInView({ threshold: 0.5 });
 
-  const amount = Math.min(visibleAmount, pictures.length);
+  const viewportMax = useViewportMaxVisible();
+  const amount = Math.min(visibleAmount, viewportMax, pictures.length);
   const totalOriginal = pictures.length;
   const maxStartIndex = Math.max(0, totalOriginal - amount);
   const extendedPictures = [...pictures, ...pictures.slice(0, amount)];
@@ -112,6 +136,11 @@ export function Carousel({
   }
 
   useEffect(() => {
+    setIsTransitioning(false);
+    setCurrentIndex(0);
+  }, [amount]);
+
+  useEffect(() => {
     if (!loopEnabled || !inView || isDragging || isHovered || totalOriginal <= amount) {
       return;
     }
@@ -146,7 +175,7 @@ export function Carousel({
           <CarouselItem
             key={`${src}-${index}`}
             src={src}
-            style={{ flexBasis: `${100 / visibleAmount}%` }}
+            style={{ flexBasis: `${100 / amount}%` }}
           />
         ))}
       </ul>

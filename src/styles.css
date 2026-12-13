@@ -33,6 +33,10 @@
 }
 
 @theme static {
+  /* Breakpoints (read by Carousel) */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
   /* Colors */
   --color-primary: #feca46;
   --color-primary-light: #fedc85;
@@ -52,9 +56,10 @@
   --font-handwriting: 'Lavanderia', 'Brush Script MT', cursive;
 
   /* Text sizes */
-  --text-title: 2rem;
+  --text-h1: clamp(1.25rem, 4vw, 2rem);
+  --text-title: clamp(1.75rem, 5vw, 2rem);
   --text-title-l2: 1rem;
-  --text-base: 1rem;
+  --text-base: clamp(0.875rem, 2vw, 1rem);
   --text-nav: 0.875rem;
   --text-nav-sub: 0.75rem;
   --text-tag: 0.625rem;
@@ -63,9 +68,14 @@
   --text-footer: 0.875rem;
 
   /* Spacing */
-  --spacing-header: 3.125rem;
+  --spacing-header: clamp(2.5rem, 1.4583rem + 2.6042vw, 3.125rem);
   --spacing-desktop: 87.5rem;
   --spacing-l2-title: .25rem;
+}
+
+/* src/components/sections/HeroSection.tsx */
+@utility min-h-hero {
+  min-height: calc(100dvh - 3.125rem - var(--spacing-header));
 }
 
 /* src/components/Section.tsx */
@@ -117,6 +127,7 @@
     @apply
       flex
       flex-col
+      justify-center
       items-center
       gap-5;
 
@@ -133,7 +144,8 @@
     @apply
       leading-5
       text-center
-      max-w-30;
+      max-w-25
+      lg:max-w-30;
   }
 
   span {
@@ -147,6 +159,12 @@
     @apply
       text-text
       self-center;
+  }
+
+  div:has(> img) {
+    @apply
+      flex-wrap
+      not-lg:max-w-20;
   }
 }
 
@@ -169,6 +187,11 @@ h1, h2, h3, h4, h5 {
     text-title
     leading-tight
     uppercase;
+}
+
+h1 {
+  @apply
+    text-h1;
 }
 
 h2 {

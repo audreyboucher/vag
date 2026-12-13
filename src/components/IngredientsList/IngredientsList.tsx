@@ -31,7 +31,7 @@ export function IngredientsList({
 }: Readonly<IngredientsListProps>) {
   return (
     <div
-      className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col gap-2 z-5" 
+      className="lg:absolute lg:-translate-x-1/2 lg:-translate-y-1/2 flex flex-col gap-2 z-5" 
       style={{ 
         left: `calc(50% + ${position.x}%)`, 
         top: `calc(50% + ${position.y}%)` 
@@ -39,17 +39,17 @@ export function IngredientsList({
     >
       {withPointer && (
         <Pointer className={clsx(
-          'absolute! top-50',
+          'absolute! top-50 not-lg:hidden',
           orientation === HorizontalPosition.Left ? '-right-40' : '-left-40',
         )} />
       )}
 
-      <h3 className="whitespace-nowrap">{title}</h3>
+      <h3 className="whitespace-nowrap not-lg:flex not-lg:justify-end">{title}</h3>
 
       <div className="relative h-px w-full bg-text">
         {withPointer && (
           <div className={clsx(
-            'absolute h-px bg-text top-0 w-45 pointer-events-none',
+            'absolute h-px bg-text top-0 w-45 pointer-events-none not-lg:hidden',
             orientation === HorizontalPosition.Left
               ? 'left-full origin-top-left rotate-47'
               : 'right-full origin-top-right -rotate-47',
@@ -58,10 +58,10 @@ export function IngredientsList({
       </div>
 
       <ul className={clsx(
-        'relative flex flex-col bg-text text-main p-5',
-        'before:content-[""] before:absolute before:top-0 before:w-0 before:h-0 before:border-10 before:border-text before:border-b-transparent',
+        'relative flex flex-col lg:bg-text lg:text-main not-lg:border not-lg:border-text p-5',
+        'before:content-[""] before:absolute before:top-0 before:w-0 before:h-0 before:border-10 before:border-text before:border-b-transparent not-lg:before:hidden',
         orientation === HorizontalPosition.Left
-          ? 'mr-6.25 before:left-full before:origin-top-right before:border-r-transparent'
+          ? 'lg:mr-6.25 not-lg:ml-6.25 before:left-full before:origin-top-right before:border-r-transparent'
           : 'ml-6.25 before:right-full before:origin-top-left before:border-l-transparent',
       )}>
         {ingredients.map(({ name, provider }) => (
