@@ -1,8 +1,9 @@
-import type { MouseEvent } from 'react';
+import { useCallback, useId, useRef, useState, type MouseEvent } from 'react';
 import { useLocation } from '@tanstack/react-router';
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
 import { clsx } from 'clsx';
 import { useAnchorClick } from '@/utils/scroll';
+import { useDismiss } from '@/utils/useDismiss';
 import { Tag } from '@/components/ui/Tag';
 import { Nav } from './Nav';
 
@@ -39,7 +40,14 @@ export function NavItem({
   const { name, isNested = false } = item;
   const { pathname, hash } = useLocation();
   const onAnchorClick = useAnchorClick();
+  const [isOpen, setIsOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setIsOpen(false), []);
+  const menuId = useId();
 
+  useDismiss(groupRef, isOpen, close, { closeOnMouseLeave: true, focusRef: buttonRef });
+  const isActive = 'anchor' in item && pathname === '/' && hash === item.anchor;
   const handleAnchorNavigation = (event: MouseEvent<HTMLAnchorElement>) => {
     if ('anchor' in item) {
       onNavigate?.();
@@ -58,12 +66,13 @@ export function NavItem({
         <a
           href={`#${item.anchor}`}
           onClick={handleAnchorNavigation}
+          aria-current={isActive ? 'location' : undefined}
           className={clsx(
             'transition-colors duration-300',
             isNested
               ? 'text-nav-sub hover:text-primary-light p-1'
               : 'text-nav uppercase hover:text-primary',
-            pathname === '/' && hash === item.anchor
+            isActive
               ? {
                   'text-primary': !isNested,
                   'text-primary-light': isNested,
@@ -87,24 +96,39 @@ export function NavItem({
       )}
       {'subMenu' in item && (
         <div
+          ref={groupRef}
           className={clsx('flex flex-col gap-1', {
             'relative h-full justify-center group': !isDrawer,
           })}
         >
-          <span
-            className={clsx(
-              'flex items-center gap-1 text-nav uppercase',
-              !isDrawer && 'cursor-pointer group-hover:text-primary',
-            )}
-          >
-            {name}
-            {!isDrawer && (
-              <span className="inline-block transition-transform duration-300 group-hover:rotate-180 origin-center">
+          {isDrawer ? (
+            <span className="flex items-center gap-1 text-nav uppercase">{name}</span>
+          ) : (
+            <button
+              type="button"
+              ref={buttonRef}
+              aria-expanded={isOpen}
+              aria-controls={menuId}
+              onClick={() => setIsOpen((open) => !open)}
+              className={clsx(
+                'flex items-center gap-1 text-nav uppercase cursor-pointer group-hover:text-primary',
+                { 'text-primary': isOpen },
+              )}
+            >
+              {name}
+              <span
+                className={clsx(
+                  'inline-block transition-transform duration-300 group-hover:rotate-180 origin-center',
+                  { 'rotate-180': isOpen },
+                )}
+              >
                 <ExpandMoreRounded fontSize="small" className="text-inherit" />
               </span>
-            )}
-          </span>
+            </button>
+          )}
           <Nav
+            id={menuId}
+            isOpen={isOpen}
             items={item.subMenu}
             isNested
             isDrawer={isDrawer}

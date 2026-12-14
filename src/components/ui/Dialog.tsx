@@ -30,7 +30,7 @@ export function Dialog({ open, onClose, label, children }: Readonly<DialogProps>
       <div className="flex h-full">
         <button
           onClick={onClose}
-          aria-label="Fermer le menu"
+          aria-hidden="true"
           tabIndex={-1}
           className="flex-1 cursor-default"
         />

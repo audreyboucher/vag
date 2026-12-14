@@ -215,3 +215,29 @@ h2 {
 p {
   @apply text-base;
 }
+
+@layer base {
+  html {
+    scroll-padding-top: var(--spacing-header);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Yellow background: the default ring would be invisible */
+  .bg-highlight :focus-visible {
+    outline-color: var(--color-secondary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

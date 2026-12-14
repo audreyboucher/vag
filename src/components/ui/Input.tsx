@@ -19,32 +19,36 @@ type InputProps = InputTypeProps | TextareaTypeProps;
 
 export function Input({ label, error, type = 'text', className, inputClassName, ...props }: Readonly<InputProps>) {
   const id = useId();
+  const errorId = `${id}-error`;
+  const a11yProps = {
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': error ? errorId : undefined,
+  };
 
   const renderComponent = (input: ReactNode) => (
-    <label
+    <div
       className={
         clsx(
           'flex flex-col gap-1.5 text-primary has-focus:text-primary-dark',
           {
-            'text-error/70!': error,
+            'text-error!': error,
             'text-disabled!': 'disabled' in props && props.disabled,
           },
           className,
         )
       }
-      htmlFor={id}
     >
-      <span className="uppercase">{label}</span>
+      <label htmlFor={id} className="uppercase">{label}</label>
       {input}
       {error && (
-        <span className="px-5 py-2.5 rounded-lg border border-error bg-error/20 text-error text-sm mt-1">
+        <span id={errorId} role="alert" className="px-5 py-2.5 rounded-lg border border-error bg-error/20 text-error text-sm mt-1">
           {error}
         </span>
       )}
-    </label>
+    </div>
   );
 
-  const baseInputClassName = 'border rounded-sm px-4 py-2 min-w-50 focus:outline-none';
+  const baseInputClassName = 'border rounded-sm px-4 py-2 min-w-50';
 
   return renderComponent(
     type === 'textarea' ? (
@@ -52,6 +56,7 @@ export function Input({ label, error, type = 'text', className, inputClassName, 
         id={id}
         className={clsx('resize-none h-44', baseInputClassName, inputClassName)}
         {...(props as TextareaHTMLAttributes<HTMLTextAreaElement>)}
+        {...a11yProps}
         placeholder=""
       />
     ) : (
@@ -60,6 +65,7 @@ export function Input({ label, error, type = 'text', className, inputClassName, 
         className={clsx(baseInputClassName, inputClassName)}
         type={type}
         {...(props as InputHTMLAttributes<HTMLInputElement>)}
+        {...a11yProps}
         placeholder=""
       />
     ),

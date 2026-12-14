@@ -12,9 +12,9 @@ const imagesMap = import.meta.glob<string>('@/assets/images/illustration/capacit
 
 export function CapacitySection() {
   return (
-    <Section anchor="capacity" variant={Variant.LIGHT} containerClassName="flex items-center">
+    <Section anchor="capacity" aria-labelledby="capacity-title" variant={Variant.LIGHT} containerClassName="flex items-center">
       <div className="flex flex-col gap-25">
-        <h2 className="text-primary">Le vélo à gaufres pour qui ?</h2>
+        <h2 id="capacity-title" className="text-primary">Le vélo à gaufres pour qui ?</h2>
 
         <article className="flex not-lg:flex-col justify-between not-lg:gap-17.5">
           <CapacityItem title="Nombre de personnes">

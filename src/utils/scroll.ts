@@ -1,12 +1,14 @@
 import { useEffect, useRef, type MouseEvent, type RefObject } from 'react';
 import { useLocation, useNavigate, type UseNavigateResult } from '@tanstack/react-router';
 import { ANCHORS } from '@/components/Header';
+import { prefersReducedMotion } from '@/utils/motion';
 
 export function getHashId(hash?: string): string {
   if (!hash) return '';
   return hash.startsWith('#') ? hash.slice(1) : hash;
 }
 
+// Hash already reflects the scroll position, so it must not trigger another scroll
 let spyHash = '';
 
 export function markSpyHash(hash: string) {
@@ -27,8 +29,12 @@ function scroll(hash?: string): boolean {
   const el = getHashElement(hash);
   if (!el) return false;
 
-  el.scrollIntoView({ behavior: 'smooth' });
+  el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   return true;
+}
+
+function focusSection(hash?: string) {
+  getHashElement(hash)?.focus({ preventScroll: true });
 }
 
 export function tryScroll(hash: string, attempts: number = 0): number | void {
@@ -135,6 +141,8 @@ function handleAnchorClick({
   if (pathname === '/') {
     ref.current?.();
     ref.current = scrollAndWait(anchor, () => {
+      focusSection(anchor);
+      markSpyHash(anchor);
       void navigate({ to: '/', hash: anchor, replace: true, resetScroll: false });
     });
     return;

@@ -1,8 +1,18 @@
+import { useEffect } from 'react';
 import WAFFLE from '@/assets/images/illustration/404/Waffle.png';
 import { Section, Variant } from '@/components/Section';
 import { Button } from '@/components/ui/Button';
 
 export function NotFound() {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `Page introuvable - ${previousTitle}`;
+
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
+
   return (
     <Section variant={Variant.DARK} containerClassName="flex-row justify-between! items-center">
       <figure className="relative fit-content">
@@ -45,7 +55,7 @@ export function NotFound() {
           </svg>
         </h1>
 
-        <h2 className="text-3xl! before:hidden">Oh oh ! 😱</h2>
+        <h2 className="text-3xl! before:hidden">Oh oh ! <span aria-hidden="true">😱</span></h2>
         <p>Après avoir bien cherché partout et retourné la Terre entière, on n’a pas pu retrouver cette page.</p>
         <p>On dirait qu’elle n’existe simplement pas ou plus !</p>
 

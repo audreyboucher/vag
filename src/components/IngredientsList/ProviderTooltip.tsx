@@ -32,6 +32,7 @@ export function ProviderTooltip({
             <a className="underline" href={link} target="_blank" rel="noopener noreferrer">
               <AlternateEmailOutlinedIcon />
               {new URL(link).hostname}
+              <span className="sr-only"> (nouvelle fenêtre)</span>
             </a>
             <a className="underline" href={`mailto:${email}`}>
               <EmailOutlinedIcon />

@@ -1,5 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
-import { useInView } from 'react-intersection-observer';
+import { useState, useEffect } from 'react';
 import clsx from 'clsx';
 import { CarouselDots } from './CarouselDots';
 import { CarouselNavArrows } from './CarouselNavArrows';
@@ -30,31 +29,26 @@ function useViewportMaxVisible(): number {
 
 interface CarouselProps {
   pictures: string[];
+  label?: string;
   visibleAmount?: number;
   dotsEnabled?: boolean;
   arrowsEnabled?: boolean;
   swipeEnabled?: boolean;
-  loopEnabled?: boolean;
-  loopDuration?: number; // in milliseconds
 }
 
 export function Carousel({
   pictures,
+  label = 'Galerie de photos',
   visibleAmount = 4,
   dotsEnabled = true,
   arrowsEnabled = false,
   swipeEnabled = true,
-  loopEnabled = true,
-  loopDuration = 2000,
 }: Readonly<CarouselProps>) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [dragOffset, setDragOffset] = useState<number>(0);
   const [isDragging, setIsDragging] = useState<boolean>(false);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
-  const trackRef = useRef<HTMLUListElement>(null);
-  const { ref, inView } = useInView({ threshold: 0.5 });
 
   const viewportMax = useViewportMaxVisible();
   const amount = Math.min(visibleAmount, viewportMax, pictures.length);
@@ -140,24 +134,13 @@ export function Carousel({
     setCurrentIndex(0);
   }, [amount]);
 
-  useEffect(() => {
-    if (!loopEnabled || !inView || isDragging || isHovered || totalOriginal <= amount) {
-      return;
-    }
-
-    const interval = setInterval(goToNext, loopDuration);
-    return () => clearInterval(interval);
-  }, [inView, isDragging, isHovered]);
-
   return (
-    <div
+    <section
+      aria-roledescription="carousel"
+      aria-label={label}
       className="relative overflow-hidden w-full select-none"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      ref={ref}
     >
       <ul
-        ref={trackRef}
         className={clsx('flex cursor-grab active:cursor-grabbing touch-pan-y', {
           'transition-transform duration-500 ease-in-out': isTransitioning && !isDragging,
         })}
@@ -175,6 +158,8 @@ export function Carousel({
           <CarouselItem
             key={`${src}-${index}`}
             src={src}
+            alt={index < totalOriginal ? `Photo ${index + 1} sur ${totalOriginal}` : ''}
+            aria-hidden={index >= totalOriginal || undefined}
             style={{ flexBasis: `${100 / amount}%` }}
           />
         ))}
@@ -196,6 +181,6 @@ export function Carousel({
           goToSlide={goToSlide}
         />
       )}
-    </div>
+    </section>
   );
 }

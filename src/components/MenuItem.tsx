@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import clsx from 'clsx';
 
 export interface MenuItemProps {
@@ -18,8 +18,11 @@ export function MenuItem({
   isLast = false,
   className,
 }: Readonly<MenuItemProps>) {
+  const [isRevealed, setIsRevealed] = useState(false);
+
   return (
-    <div
+    <article
+      aria-label={name}
       className={clsx(
         'relative h-[calc(100svh-var(--spacing-header))] lg:h-screen basis-[88%] lg:basis-0 shrink-0 snap-start lg:snap-align-none group transition-all duration-500 lg:-mx-4 lg:hover:z-2',
         '[clip-path:var(--clip-sm)] lg:[clip-path:var(--clip)]',
@@ -39,7 +42,7 @@ export function MenuItem({
       <figure className="absolute inset-0">
         <img
           src={cover}
-          alt={name}
+          alt=""
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </figure>
@@ -47,16 +50,31 @@ export function MenuItem({
       <div className="lg:hidden absolute inset-x-0 bottom-0 p-6 pb-12 bg-linear-to-t from-main/80 to-transparent text-text text-center">
         <h3>{name}</h3>
         {description && (
-          <p dangerouslySetInnerHTML={{ __html: description.replaceAll('\n', '<br />') }}></p>
+          <p className="whitespace-pre-line">{description}</p>
         )}
       </div>
 
-      <div className="absolute inset-0 w-62.5 h-62.5 m-auto p-2 flex-col justify-center items-center rounded-full bg-text/80 text-main text-center scale-75 hidden opacity-0 group-hover:flex group-hover:opacity-100 transition-opacity duration-500">
+      <button
+        type="button"
+        aria-expanded={isRevealed}
+        onClick={() => setIsRevealed((revealed) => !revealed)}
+        onBlur={() => setIsRevealed(false)}
+        className="absolute inset-0 not-lg:hidden cursor-default focus-visible:-outline-offset-4"
+      >
+        <span className="sr-only">{name}</span>
+      </button>
+
+      <div
+        className={clsx(
+          'absolute inset-0 w-62.5 h-62.5 m-auto p-2 not-lg:hidden flex-col justify-center items-center rounded-full bg-text/80 text-main text-center scale-75 flex pointer-events-none group-hover:opacity-100 transition-opacity duration-500',
+          isRevealed ? 'opacity-100' : 'opacity-0',
+        )}
+      >
         <h3>{name}</h3>
         {description && (
-          <p dangerouslySetInnerHTML={{ __html: description.replaceAll('\n', '<br />') }}></p>
+          <p className="whitespace-pre-line">{description}</p>
         )}
       </div>
-    </div>
+    </article>
   );
 }

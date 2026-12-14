@@ -68,19 +68,22 @@ export function ContactSection() {
   };
 
   return (
-    <Section anchor="contact" variant={Variant.DARK} containerClassName="flex items-center">
+    <Section anchor="contact" aria-labelledby="contact-title" variant={Variant.DARK} containerClassName="flex items-center">
       <div className="flex flex-col gap-7.5 w-full">
-        <h2 className="text-primary-dark">Contact</h2>
+        <h2 id="contact-title" className="text-primary-dark">Contact</h2>
         <div className="flex flex-col gap-2.5">
           <h3>Un événement ? Un projet ?</h3>
           <p>Vous pouvez nous contacter par mail à l'adresse <a href={`mailto:${EMAIL_ADDRESS}`} className="text-primary underline">{EMAIL_ADDRESS}</a> ou via le formulaire suivant :</p>
         </div>
 
         <div className="flex justify-between items-center w-full">
-          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-stretch gap-3.75 w-full lg:max-w-133.75">
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col items-stretch gap-3.75 w-full lg:max-w-133.75">
+            <p className="text-sm">Tous les champs sont obligatoires.</p>
             <div className="flex not-lg:flex-col gap-3.75 w-full *:flex-1 *:min-w-0">
               <Input
                 label="Nom"
+                autoComplete="name"
+                aria-required="true"
                 {...register('name', {
                   required: 'Veuillez renseigner votre nom',
                 setValueAs: (value: string) => value.trim(),
@@ -91,6 +94,8 @@ export function ContactSection() {
               <Input
                 type="email"
                 label="Adresse email"
+                autoComplete="email"
+                aria-required="true"
                 {...register('email', {
                   required: 'Veuillez renseigner votre email',
                 setValueAs: (value: string) => value.trim(),
@@ -103,6 +108,7 @@ export function ContactSection() {
             <Input
               type="textarea"
               label="Votre message"
+              aria-required="true"
               {...register('message', {
                 required: 'Veuillez renseigner votre message',
                 setValueAs: (value: string) => value.trim(),
@@ -145,12 +151,12 @@ export function ContactSection() {
             )}
           </form>
 
-          <div className="flex items-center gap-header [&>img]:h-25 [&>span]:text-5xl [&>span]:font-title not-lg:hidden">
-            <img src={foodbike} alt="Foodbike" />
+          <div role="img" aria-label="Foodbike plus amour égale gaufre" className="flex items-center gap-header [&>img]:h-25 [&>span]:text-5xl [&>span]:font-title not-lg:hidden">
+            <img src={foodbike} alt="" />
             <span>+</span>
-            <img src={hearthands} alt="Amour" />
+            <img src={hearthands} alt="" />
             <span>=</span>
-            <img src={waffle} alt="Gaufre" />
+            <img src={waffle} alt="" />
           </div>
         </div>
       </div>

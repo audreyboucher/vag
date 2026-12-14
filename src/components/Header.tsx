@@ -43,6 +43,7 @@ export const ANCHORS = NAV_ITEMS.flatMap((item) => {
   return [];
 });
 
+
 export function Header() {
   const scrollToTop = () => scrollTo({ top: 0, behavior: 'smooth' });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -65,12 +66,13 @@ export function Header() {
           aria-label="Remonter en haut de la page"
           className="flex justify-center self-start items-center cursor-pointer border-4 border-header rounded-full bg-header shadow-main drop-shadow-2xl max-w-16.25 lg:max-w-none"
         >
-          <img src={logo} alt="Logo Le Vélo à Gaufres" />
+          <img src={logo} alt="" />
         </button>
 
         <button
           onClick={() => setIsMenuOpen(true)}
           aria-label="Menu"
+          aria-haspopup="dialog"
           aria-expanded={isMenuOpen}
           className="cursor-pointer lg:hidden"
         >

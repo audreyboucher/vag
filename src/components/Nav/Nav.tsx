@@ -1,14 +1,13 @@
 import { useEffect, useRef } from 'react';
-import {
-  useNavigate,
-  useLocation,
-} from '@tanstack/react-router';
+import { useNavigate, useLocation } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { getSectionInView, markSpyHash } from '@/utils/scroll';
 import { NavItem, type Item } from '@/components/Nav/NavItem';
 
 interface NavProps {
   items: Item[];
+  id?: string;
+  isOpen?: boolean;
   isNested?: boolean;
   isDrawer?: boolean;
   onNavigate?: () => void;
@@ -16,6 +15,8 @@ interface NavProps {
 
 export function Nav({
   items,
+  id,
+  isOpen = false,
   isNested = false,
   isDrawer = false,
   onNavigate,
@@ -44,14 +45,19 @@ export function Nav({
   }, [navigate, isNested, isDrawer]);
 
   const isFloating = isNested && !isDrawer;
+  const Container = isNested ? 'div' : 'nav';
 
   return (
-    <nav
+    <Container
+      id={id}
+      aria-label={isNested ? undefined : 'Navigation principale'}
       className={clsx('items-center', {
         'hidden lg:flex': !isNested && !isDrawer,
         flex: isNested || isDrawer,
-        'absolute top-full opacity-0 hidden group-hover:opacity-100 group-hover:block':
-          isFloating,
+        'absolute top-full': isFloating,
+        'block opacity-100': isFloating && isOpen,
+        'hidden opacity-0 group-hover:opacity-100 group-hover:block':
+          isFloating && !isOpen,
       })}
     >
       <ul
@@ -71,6 +77,6 @@ export function Nav({
           />
         ))}
       </ul>
-    </nav>
+    </Container>
   );
 }

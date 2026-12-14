@@ -25,7 +25,7 @@ const PROVIDERS: (Provider | WebsiteProvider)[] = [
 ];
 
 function Separator({ show }: { show: boolean }) {
-  return show ? <span> | </span> : null;
+  return show ? <span aria-hidden="true"> | </span> : null;
 }
 
 export function Footer() {
@@ -40,6 +40,7 @@ export function Footer() {
               : `${rest.role} : `}
             <a href={href} target="_blank" rel="noopener noreferrer" className="underline">
               {author}
+              <span className="sr-only"> (nouvelle fenêtre)</span>
             </a>
           </span>
         ))}

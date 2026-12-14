@@ -39,7 +39,7 @@ const MEDIAS: Partner[] = [
 
 export function AboutSection() {
   return (
-    <Section anchor="about" variant={Variant.HIGHLIGHT} containerClassName="flex items-center">
+    <Section anchor="about" aria-labelledby="about-title" variant={Variant.HIGHLIGHT} containerClassName="flex items-center">
       <div className="flex flex-col items-center gap-25 w-full">
         <div className="flex justify-center not-lg:flex-col-reverse items-stretch w-full gap-8">
           <figure className="w-full max-w-150 min-h-full">
@@ -47,14 +47,15 @@ export function AboutSection() {
           </figure>
 
           <div className="flex flex-col justify-center w-full max-w-125 gap-7.5">
-            <h2 className="text-primary-dark">Qui sommes-nous</h2>
+            <h2 id="about-title" className="text-secondary">Qui sommes-nous</h2>
             <h3>Le foodbike salé sucré bio et local créé par Marie-Astrid en 2021</h3>
             <p>Nous proposons des gaufres fourrées salées et sucrées. Vous pourrez saliver sur les recettes plus bas ! Marie-Astrid achète tous ses ingrédients bio à des producteurices locaux et à des artisans autour de Nantes. Tout le reste vient de :</p>
 
             <div className="flex justify-center items-center gap-5">
               {PROVIDERS.map(({ name, image, url }) => (
-                <a key={name} href={url} target="_blank">
+                <a key={name} href={url} target="_blank" rel="noopener noreferrer">
                   <img className="h-10" src={image} alt={name} />
+                  <span className="sr-only"> (nouvelle fenêtre)</span>
                 </a>
               ))}
             </div>
@@ -69,8 +70,9 @@ export function AboutSection() {
 
           <div className="flex justify-center items-center gap-5">
             {MEDIAS.map(({ name, image, url }) => (
-              <a key={name} href={url} target="_blank">
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer">
                 <img className="h-15" src={image} alt={name} />
+                <span className="sr-only"> (nouvelle fenêtre)</span>
               </a>
             ))}
           </div>

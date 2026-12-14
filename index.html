@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -27,6 +27,15 @@
         --color-main: #000000;
         --color-text-fill: #feca46;
         --color-text-stroke: #ffffff;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
       }
 
       .loader-container {
@@ -71,8 +80,9 @@
   </head>
   <body>
     <div id="root">
-      <div class="loader-container">
-        <svg class="loader-svg" viewBox="0 0 850 200">
+      <output class="loader-container">
+        <span class="sr-only">Chargement</span>
+        <svg class="loader-svg" viewBox="0 0 850 200" aria-hidden="true">
           <defs>
             <text 
               id="Text" 
@@ -94,7 +104,7 @@
           <use href="#Text" fill="var(--color-text-fill)" mask="url(#Mask)" />
           <use href="#Text" stroke="var(--color-text-stroke)" stroke-width=".75" stroke-linejoin="round" fill="none" />
         </svg>
-      </div>
+      </output>
     </div>
 
     <script type="module" src="/src/main.tsx"></script>

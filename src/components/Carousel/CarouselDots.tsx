@@ -22,20 +22,26 @@ export function CarouselDots({
   }, 0);
 
   return paginationStartIndexes.length > 1 && (
-    <div className="flex justify-center gap-2 mt-4">
+    <div className="flex justify-center gap-1 mt-2">
       {paginationStartIndexes.map((stopIndex, dotIndex) => {
         const isActive = activeDotIndex === dotIndex;
 
         return (
           <button
+            type="button"
             key={stopIndex}
             onClick={() => goToSlide(stopIndex)}
-            className={clsx('h-3 w-3 rounded-full transition-all duration-300', {
-              'bg-primary': isActive,
-              'bg-primary/40': !isActive,
-            })}
-            aria-label={`Go to slide stop ${dotIndex + 1}`}
-          />
+            className="flex h-6 w-6 items-center justify-center"
+            aria-label={`Aller à la page ${dotIndex + 1} sur ${paginationStartIndexes.length}`}
+            aria-current={isActive ? 'true' : undefined}
+          >
+            <span
+              className={clsx('h-3 w-3 rounded-full transition-all duration-300', {
+                'bg-primary': isActive,
+                'bg-primary/40': !isActive,
+              })}
+            />
+          </button>
         );
       })}
     </div>

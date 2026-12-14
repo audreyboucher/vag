@@ -77,17 +77,19 @@ export function IngredientsSection() {
   return (
     <Section
       anchor="ingredients"
+      aria-labelledby="ingredients-title"
       variant={Variant.LIGHT}
       containerClassName="flex items-center not-lg:py-10"
     >
       <div className="flex flex-col items-center w-full gap-25 lg:my-37.5">
-        <h2 className="before:hidden w-full max-w-[calc(100vw-4rem)] lg:max-w-none">
+        <h2 id="ingredients-title" className="before:hidden w-full max-w-[calc(100vw-4rem)] lg:max-w-none">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 920 120"
+            role="img"
+            aria-label="Ingrédients"
             className="w-full h-auto overflow-visible lg:mx-auto lg:w-115"
           >
-            <title>Ingrédients</title>
             <text
               x="50%"
               y={168}
@@ -111,20 +113,20 @@ export function IngredientsSection() {
             </div>
           </div>
 
-          <div className="pl-[20vw] not-lg:flex flex-col gap-7.5">
+          <div className="lg:contents not-lg:flex flex-col gap-7.5 not-lg:pl-[20vw]">
             {INGREDIENTS_LISTS.map((listProps) => (
               <IngredientsList key={listProps.title} {...listProps} />
             ))}
 
-            <div className="flex flex-col gap-1.25 text-base not-lg:ml-[-20vw]">
+            <div className="lg:contents flex flex-col gap-1.25 text-base not-lg:ml-[-20vw]">
               <div className="lg:absolute left-1/2 bottom-10 flex items-start lg:items-center gap-2.5 lg:gap-5 lg:w-max">
                 <Pointer className="not-lg:hidden" />
-                <span className="text-4xl leading-6 translate-y-1.5 lg:hidden">*</span>
+                <span className="text-4xl leading-6 translate-y-1.5 lg:hidden" aria-hidden="true">*</span>
                 <p>Ingrédients, papiers et bâtonnets compostés</p>
               </div>
 
               <p className="lg:absolute -left-7.5 -bottom-5 flex items-start gap-2.5 lg:w-max">
-                <span className="text-4xl leading-6 translate-y-1.5">*</span>
+                <span className="text-4xl leading-6 translate-y-1.5" aria-hidden="true">*</span>
                 <span>Produits bio d'entretien et d'hygiène</span>
               </p>
             </div>

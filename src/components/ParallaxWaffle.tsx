@@ -1,5 +1,6 @@
 import { useMemo, useEffect, useState, forwardRef, useRef, useImperativeHandle } from 'react';
 import clsx from 'clsx';
+import { usePrefersReducedMotion } from '@/utils/motion';
 import WAFFLE from '@/assets/images/illustration/ingredients/waffle.png';
 import SHADOW from '@/assets/images/illustration/ingredients/shadow.png';
 
@@ -13,6 +14,7 @@ export const ParallaxWaffle = forwardRef(function ParallaxWaffle({ className }: 
 
   useImperativeHandle(ref, () => internalParentRef.current as HTMLElement);
   const parentNode = internalParentRef.current;
+  const reducedMotion = usePrefersReducedMotion();
 
   const randomShadowOffset = useMemo(() => ({
     x: Math.floor(Math.random() * 25),
@@ -20,6 +22,8 @@ export const ParallaxWaffle = forwardRef(function ParallaxWaffle({ className }: 
   }), [randomValue]);
 
   useEffect(() => {
+    if (reducedMotion) return;
+
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
     const handleChange = () => {
@@ -39,7 +43,7 @@ export const ParallaxWaffle = forwardRef(function ParallaxWaffle({ className }: 
       globalThis.removeEventListener('scroll', handleChange);
       parentNode?.removeEventListener('mousemove', handleChange);
     };
-  }, [parentNode]);
+  }, [parentNode, reducedMotion]);
 
   return (
     <figure ref={internalParentRef} className={clsx("relative overflow-hidden", className)}>

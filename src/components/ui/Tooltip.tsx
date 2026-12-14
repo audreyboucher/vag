@@ -1,5 +1,6 @@
-import { useState, useRef, type ReactNode, type MouseEvent } from 'react';
-import { createPortal } from 'react-dom';
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import clsx from 'clsx';
+import { useDismiss } from '@/utils/useDismiss';
 
 export enum VerticalPosition {
   Top = 'top',
@@ -14,95 +15,87 @@ export enum HorizontalPosition {
 export interface TooltipProps {
   position?: VerticalPosition | HorizontalPosition | 'top' | 'bottom' | 'left' | 'right';
   content: ReactNode;
-  children: ReactNode | ((isOpen: boolean) => ReactNode);
+  children: ReactNode;
 }
 
-const GAP = 12;
+const POSITION_CLASSES: Record<string, string> = {
+  top: 'lg:bottom-full lg:left-1/2 lg:-translate-x-1/2 lg:mb-3',
+  bottom: 'lg:top-full lg:left-1/2 lg:-translate-x-1/2 lg:mt-3',
+  left: 'lg:right-full lg:top-1/2 lg:-translate-y-1/2 lg:mr-3',
+  right: 'lg:left-full lg:top-1/2 lg:-translate-y-1/2 lg:ml-3',
+};
 
 export function Tooltip({
   children,
   content,
   position = HorizontalPosition.Right,
 }: Readonly<TooltipProps>) {
-  const [coords, setCoords] = useState<{ x: number; y: number } | null>(null);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
   const leaveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const id = useId();
 
   const posKey = String(position).toLowerCase();
+  const close = useCallback(() => setIsOpen(false), []);
 
-  const handleMouseEnter = (e?: MouseEvent<HTMLDivElement>) => {
-    if (leaveTimeoutRef.current) {
-      clearTimeout(leaveTimeoutRef.current);
-      leaveTimeoutRef.current = null;
-    }
+  useDismiss(wrapperRef, isOpen, close, { focusRef: buttonRef });
 
-    if (e && !coords) {
-      setCoords({ x: e.clientX, y: e.clientY });
-    }
-  };
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
 
-  const handleMouseLeave = () => {
-    leaveTimeoutRef.current = setTimeout(() => {
-      setCoords(null);
-    }, 150);
-  };
+    const cancelLeave = () => {
+      if (leaveTimeoutRef.current) {
+        clearTimeout(leaveTimeoutRef.current);
+        leaveTimeoutRef.current = null;
+      }
+    };
+    const handleMouseEnter = () => {
+      cancelLeave();
+      setIsOpen(true);
+    };
+    const handleMouseLeave = () => {
+      cancelLeave();
+      leaveTimeoutRef.current = setTimeout(() => setIsOpen(false), 150);
+    };
 
-  const getTransform = (): string => {
-    switch (posKey) {
-      case 'top':
-        return 'translate(-50%, -100%)';
-      case 'bottom':
-        return 'translate(-50%, 0)';
-      case 'left':
-        return 'translate(-100%, -50%)';
-      case 'right':
-      default:
-        return 'translate(0, -50%)';
-    }
-  };
+    wrapper.addEventListener('mouseenter', handleMouseEnter);
+    wrapper.addEventListener('mouseleave', handleMouseLeave);
 
-  const getOffset = (): { top: number; left: number } => {
-    if (!coords) return { top: 0, left: 0 };
-
-    switch (posKey) {
-      case 'top':
-        return { top: coords.y - GAP, left: coords.x };
-      case 'bottom':
-        return { top: coords.y + GAP, left: coords.x };
-      case 'left':
-        return { top: coords.y, left: coords.x - GAP };
-      case 'right':
-      default:
-        return { top: coords.y, left: coords.x + GAP };
-    }
-  };
-
-  const currentOffset = getOffset();
+    return () => {
+      cancelLeave();
+      wrapper.removeEventListener('mouseenter', handleMouseEnter);
+      wrapper.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, []);
 
   return (
-    <div
-      className="inline-block"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      {typeof children === 'function' ? children(!!coords) : children}
+    <div ref={wrapperRef} className="relative inline-block">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? id : undefined}
+        // detail === 0 means keyboard activation: toggle; pointer clicks keep it open
+        onClick={(event) => setIsOpen(event.detail === 0 ? (open: boolean) => !open : true)}
+        className="cursor-help text-left"
+      >
+        {children}
+      </button>
 
-      {coords &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            className="fixed z-10 pointer-events-auto bg-primary text-main p-5 rounded-[5px] text-sm"
-            style={{
-              top: `${currentOffset.top}px`,
-              left: `${currentOffset.left}px`,
-              transform: getTransform(),
-            }}
-            onMouseEnter={() => handleMouseEnter()}
-            onMouseLeave={handleMouseLeave}
-          >
-            {content}
-          </div>,
-          document.body
-        )}
+      {isOpen && (
+        <div
+          id={id}
+          className={clsx(
+            'absolute z-20 w-max max-w-[min(18rem,80vw)] bg-primary text-main p-5 rounded-[5px] text-sm',
+            'not-lg:top-full not-lg:left-0 not-lg:mt-2',
+            POSITION_CLASSES[posKey] ?? POSITION_CLASSES.right,
+          )}
+        >
+          {content}
+        </div>
+      )}
     </div>
   );
 }

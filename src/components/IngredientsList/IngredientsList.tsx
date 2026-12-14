@@ -31,7 +31,7 @@ export function IngredientsList({
 }: Readonly<IngredientsListProps>) {
   return (
     <div
-      className="lg:absolute lg:-translate-x-1/2 lg:-translate-y-1/2 flex flex-col gap-2 z-5" 
+      className="lg:absolute lg:-translate-x-1/2 lg:-translate-y-1/2 flex flex-col gap-2 z-5 has-aria-expanded:z-20" 
       style={{ 
         left: `calc(50% + ${position.x}%)`, 
         top: `calc(50% + ${position.y}%)` 

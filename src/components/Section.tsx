@@ -28,8 +28,9 @@ export function Section({
   return (
     <section
       id={anchor}
+      tabIndex={anchor ? -1 : undefined}
       className={clsx(
-        'flex flex-col items-center lg:min-h-screen px-6.25 lg:px-10 scroll-mt-header first:mt-header',
+        'flex flex-col items-center lg:min-h-screen px-6.25 lg:px-10 first:mt-header focus:outline-none',
         {
           'bg-main': variant === Variant.DARK,
           'bg-secondary': variant === Variant.LIGHT,
